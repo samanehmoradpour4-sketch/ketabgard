@@ -6,408 +6,546 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOOKA | بوکا</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
 :root{
- --wine:#A66B7A;
- --olive:#A3A58A;
- --mocha:#D2B69D;
- --cream:#F7F1E8;
- --white:#FFFCF8;
- --ink:#51443C;
- --muted:#8D8178;
- --line:#E9DED2;
+  --wine:#914557;
+  --wine-dark:#713344;
+  --olive:#777D50;
+  --olive-dark:#5D633B;
+  --coffee:#B88761;
+  --cream:#F8F1E8;
+  --paper:#FFFDF9;
+  --ink:#382D29;
+  --muted:#897B72;
+  --line:#E9DED2;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--cream);color:var(--ink);
- font-family:Tahoma,Arial,sans-serif;
- padding-bottom:85px;
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
 }
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{
- background:var(--white);padding:16px 5%;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:18px 5%;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-.logo{font-size:27px;font-weight:900;color:var(--wine);letter-spacing:2px}
-.tagline{font-size:11px;color:var(--muted);margin-top:4px}
-main{max-width:950px;margin:25px auto;padding:0 16px}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.logo{
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--wine-dark);
+  text-shadow:1px 2px 0 #E8D5CB;
+}
+.logo span{color:var(--olive-dark)}
+main{
+  max-width:1100px;
+  margin:25px auto;
+  padding:0 18px 100px;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:25px;
+}
+nav button,.tab{
+  border:0;
+  background:#E9DED2;
+  color:var(--ink);
+  border-radius:24px;
+  padding:10px 19px;
+  font-weight:700;
+}
+nav button.active,.tab.active{
+  background:var(--wine);
+  color:white;
+}
 .page{display:none}
 .page.active{display:block}
-h2{font-size:22px;margin:10px 0 18px}
-h3{font-size:16px}
-p{line-height:1.9}
+h2{font-size:23px;margin:10px 0 18px}
+h3{margin:8px 0}
 .muted{color:var(--muted);font-size:13px}
-.card{
- background:var(--white);border:1px solid var(--line);
- border-radius:18px;padding:17px;margin-bottom:15px;
-}
-.btn{
- border:0;border-radius:12px;padding:11px 17px;
- background:var(--wine);color:white;
-}
-.btn.olive{background:var(--olive);color:#fff}
-.btn.light{background:#F1E5DA;color:var(--ink)}
-input,textarea{
- width:100%;border:1px solid var(--line);background:#fff;
- border-radius:12px;padding:12px;color:var(--ink);outline:none;
- margin:7px 0;
-}
-textarea{min-height:90px;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.book{
- background:var(--white);border:1px solid var(--line);
- border-radius:15px;overflow:hidden;
-}
-.book img{width:100%;height:155px;object-fit:cover;background:#E9DED2}
-.book-info{padding:10px}
-.book-info strong{font-size:13px}
-.book-info p{font-size:11px;color:var(--muted);margin:5px 0}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.pill{
- border:1px solid var(--line);border-radius:30px;
- padding:9px 14px;background:var(--white);color:var(--ink);
-}
-.pill.active{background:var(--wine);color:white}
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:10;
- background:var(--white);border-top:1px solid var(--line);
- display:flex;justify-content:space-around;padding:10px 4px;
-}
-.bottom-nav button{
- border:0;background:transparent;color:var(--muted);
- display:flex;flex-direction:column;align-items:center;gap:4px;
- font-size:11px;
-}
-.bottom-nav button span{font-size:20px}
-.bottom-nav button.active{color:var(--wine);font-weight:bold}
 .hero{
- background:linear-gradient(120deg,#F0E2D6,#E9D9CF);
- border-radius:22px;padding:25px;margin-bottom:20px;
+  background:linear-gradient(120deg,#914557,#777D50);
+  color:white;
+  padding:30px;
+  border-radius:22px;
+  margin-bottom:25px;
 }
-.hero h2{color:var(--wine);font-size:25px}
-.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.avatar{
- width:88px;height:88px;border-radius:50%;
- background:var(--mocha);display:grid;place-items:center;
- font-size:35px;color:white;overflow:hidden;
+.hero h2{font-size:25px;margin:0 0 8px}
+.hero p{margin:0;line-height:2}
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:16px;
 }
-.avatar img{width:100%;height:100%;object-fit:cover}
-.stats{display:flex;gap:28px;margin:18px 0}
-.stats div{text-align:center;font-size:12px;color:var(--muted)}
-.stats strong{display:block;color:var(--wine);font-size:19px}
-.post{background:var(--white);border:1px solid var(--line);
- border-radius:18px;padding:16px;margin-bottom:15px}
-.post img{width:100%;max-height:350px;object-fit:cover;border-radius:12px;margin-top:10px}
-.post-actions{display:flex;gap:17px;margin-top:12px}
-.post-actions button{border:0;background:transparent;color:var(--muted)}
-.post-actions button.selected{color:var(--wine)}
-.post-user{font-weight:bold;font-size:14px}
-.post-kind{font-size:11px;color:var(--wine);margin-top:4px}
-.empty{text-align:center;padding:35px 10px;color:var(--muted)}
-.group-item{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.hidden{display:none!important}
+.book-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+.book-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px #59402A18}
+.book-card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:11px;
+  background:#E9DED2;
+}
+.book-card h3{font-size:15px}
+.price{color:var(--wine-dark);font-weight:800}
+.small-btn,.primary-btn{
+  border:0;
+  border-radius:12px;
+  padding:10px 15px;
+  background:var(--olive);
+  color:white;
+  font-weight:700;
+}
+.primary-btn{background:var(--wine)}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:white;
+  outline:none;
+  margin:7px 0 12px;
+}
+input:focus,textarea:focus{border-color:var(--wine)}
+/* Book details */
+.back-btn{
+  border:0;
+  background:#E9DED2;
+  color:var(--ink);
+  padding:9px 16px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+.detail-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px;
+}
+.detail-top{
+  display:grid;
+  grid-template-columns: minmax(150px,240px) 1fr;
+  gap:25px;
+}
+.detail-top img{
+  width:100%;
+  max-height:330px;
+  object-fit:cover;
+  border-radius:14px;
+}
+.detail-info h2{margin-top:0}
+.detail-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
+  margin:20px 0;
+}
+.detail-item{
+  background:#F3EAE0;
+  border-radius:12px;
+  padding:12px;
+}
+.detail-item small{display:block;color:var(--muted);margin-bottom:4px}
+.detail-item strong{font-size:14px}
+.description{
+  line-height:2;
+  background:#FAF5EF;
+  padding:15px;
+  border-radius:13px;
+}
+.seller{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  margin-top:20px;
+}
+/* Chat */
+.chat-box{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+.chat-head{
+  background:var(--olive-dark);
+  color:white;
+  padding:14px 17px;
+  font-weight:700;
+}
+.chat-messages{
+  padding:15px;
+  min-height:180px;
+  max-height:300px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.message{
+  background:#F0E7DC;
+  padding:10px 13px;
+  border-radius:13px 13px 3px 13px;
+  max-width:85%;
+  align-self:flex-start;
+  font-size:14px;
+}
+.message.mine{
+  background:#E8EBD9;
+  border-radius:13px 13px 13px 3px;
+  align-self:flex-end;
+}
+.chat-send{
+  display:flex;
+  gap:8px;
+  padding:12px;
+  border-top:1px solid var(--line);
+}
+.chat-send input{margin:0}
+.chat-send button{white-space:nowrap}
+/* Community */
+.community{
+  text-align:center;
+  background:var(--paper);
+  padding:35px 20px;
+  border-radius:20px;
+  border:1px solid var(--line);
+}
+.community-icon{
+  width:75px;height:75px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#E8EBD9;
+  color:var(--olive-dark);
+  font-size:35px;
+}
+.member-list{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  margin-top:20px;
+}
+.member{
+  background:#F0E7DC;
+  border-radius:20px;
+  padding:7px 13px;
+  font-size:13px;
+}
+.post{
+  background:var(--paper);
+  padding:17px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  margin-bottom:13px;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px;
+}
 @media(max-width:600px){
- main{margin:16px auto}
- .grid{grid-template-columns:repeat(2,1fr);gap:9px}
- .book img{height:135px}
- .stats{gap:17px}
- header{padding:13px 17px}
+  .logo{font-size:30px}
+  .detail-top{grid-template-columns:1fr}
+  .detail-top img{max-width:210px;margin:auto}
+  nav{gap:7px}
+  nav button{padding:9px 13px;font-size:13px}
+  .hero{padding:23px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div>
-  <div class="logo">BOOKA</div>
-  <div class="tagline">دنیای کتاب‌خوان‌ها</div>
- </div>
- <button class="btn light" onclick="showPage('profile')">پروفایل من</button>
+  <div class="header-inner">
+    <div class="logo">BOO<span>KA</span></div>
+  </div>
 </header>
 
 <main>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">خانه</button>
+    <button onclick="showPage('search',this)">جستجو</button>
+    <button onclick="showPage('explore',this)">اکسپلور</button>
+    <button onclick="showPage('community',this)">بوکایی‌ها</button>
+    <button onclick="showPage('profile',this)">پروفایل</button>
+  </nav>
 
-<!-- خانه -->
-<section class="page active" id="home">
- <div class="hero">
-  <h2>به دنیای بوکا خوش اومدی! 📚</h2>
-  <p>کتاب‌های تازه پیدا کن، کتاب‌هات رو بفروش و با کتاب‌خوان‌های دیگه آشنا شو.</p>
-  <button class="btn" onclick="showPage('explore')">کشف دنیای کتاب‌ها</button>
- </div>
- <h2>کتاب‌های پیشنهادی</h2>
- <div class="grid" id="homeBooks"></div>
- <h2 style="margin-top:28px">تازه‌ترین آگهی‌ها</h2>
- <div class="card">
-  <p>📖 اینجا می‌تونی کتاب‌هایی رو ببینی که کاربران برای فروش گذاشته‌اند.</p>
-  <button class="btn olive" onclick="showPage('search')">مشاهده کتاب‌ها</button>
- </div>
-</section>
+  <section id="home" class="page active">
+    <div class="hero">
+      <h2>به دنیای بوکا خوش اومدی! 📚</h2>
+      <p>اینجا کتاب‌ها دوباره زندگی می‌کنن؛ کتاب مورد علاقه‌ات رو پیدا کن یا به کتاب‌هات فرصت دوباره بده.</p>
+    </div>
+    <h2>کتاب‌های پیشنهادی</h2>
+    <div class="book-grid" id="homeBooks"></div>
+  </section>
 
-<!-- جستجو -->
-<section class="page" id="search">
- <h2>جستجوی کتاب‌ها 🔍</h2>
- <input id="searchInput" placeholder="نام کتاب یا نویسنده را بنویس..." oninput="searchBooks()">
- <div class="grid" id="searchBooks"></div>
- <div id="noSearch" class="empty hidden">کتابی پیدا نشد.</div>
-</section>
+  <section id="search" class="page">
+    <h2>جستجوی کتاب 🔎</h2>
+    <input id="searchInput" placeholder="نام کتاب یا نویسنده را بنویس..." oninput="searchBooks()">
+    <div class="book-grid" id="searchResults"></div>
+  </section>
 
-<!-- اکسپلور -->
-<section class="page" id="explore">
- <h2>اکسپلور بوکا ✨</h2>
- <p class="muted">اینجا دنیای کتاب‌خوان‌ها رو کشف کن.</p>
- <div class="pills">
-  <button class="pill active" onclick="filterPosts('all',this)">برای تو</button>
-  <button class="pill" onclick="filterPosts('intro',this)">معرفی کتاب</button>
-  <button class="pill" onclick="filterPosts('video',this)">ویدئوها</button>
-  <button class="pill" onclick="filterPosts('photo',this)">عکس‌ها</button>
- </div>
- <div class="card">
-  <h3>چیزی برای اشتراک‌گذاری داری؟</h3>
-  <textarea id="postText" placeholder="درباره کتابی که خوندی بنویس..."></textarea>
-  <select id="postType" class="pill">
-   <option value="intro">معرفی کتاب</option>
-   <option value="photo">پست تصویری</option>
-   <option value="video">ویدئو (فعلاً فقط لینک)</option>
-  </select>
-  <input id="postImage" type="file" accept="image/*">
-  <input id="postVideo" placeholder="لینک ویدئو (اختیاری)">
-  <button class="btn" onclick="addPost()">انتشار پست</button>
- </div>
- <div id="posts"></div>
-</section>
+  <section id="explore" class="page">
+    <h2>اکسپلور بوکا ✨</h2>
+    <div class="post">
+      <strong>معرفی کتاب</strong>
+      <p>هر کتاب می‌تونه شروع یک ماجرای تازه باشه. اینجا کتاب‌های محبوبت رو با بقیه به اشتراک بذار!</p>
+      <button class="small-btn" onclick="alert('بخش انتشار پست در نسخه بعدی کامل می‌شود.')">انتشار پست</button>
+    </div>
+    <div class="post">
+      <strong>دنیای کتاب‌خوانی</strong>
+      <p>شما این روزها مشغول خوندن چه کتابی هستید؟ 📖</p>
+    </div>
+  </section>
 
-<!-- گروه ها -->
-<section class="page" id="groups">
- <h2>گروه‌های کتاب‌خوانی 👥</h2>
- <div class="card">
-  <h3>ساخت گروه جدید</h3>
-  <input id="groupName" placeholder="نام گروه">
-  <textarea id="groupDesc" placeholder="درباره گروه بنویس..."></textarea>
-  <button class="btn olive" onclick="addGroup()">ساخت گروه</button>
- </div>
- <div id="groupsList"></div>
-</section>
+  <section id="community" class="page">
+    <div class="community">
+      <div class="community-icon">♧</div>
+      <h2>بوکایی‌ها</h2>
+      <p>گروه عمومی اعضای BOOKA</p>
+      <p class="muted">همه‌ی اعضای بوکا در این جمع کنار هم هستند؛ برای گفت‌وگو، معرفی کتاب و به اشتراک گذاشتن تجربه‌های کتاب‌خوانی.</p>
+      <div class="member-list">
+        <span class="member">اعضای بوکا</span>
+        <span class="member">کتاب‌خوان‌ها</span>
+        <span class="member">علاقه‌مندان کتاب</span>
+      </div>
+      <p class="muted">نمایش اعضا و گفت‌وگوی گروهی واقعی بعد از راه‌اندازی حساب کاربری و پایگاه داده فعال می‌شود.</p>
+    </div>
+  </section>
 
-<!-- پروفایل -->
-<section class="page" id="profile">
- <h2>پروفایل من</h2>
- <div class="card">
-  <div class="profile-head">
-   <div class="avatar" id="avatar">📚</div>
-   <div>
-    <h3 id="profileName">کتاب‌خوان بوکا</h3>
-    <div class="muted" id="profileUsername">@booka_reader</div>
-    <p id="profileBio" class="muted">عاشق داستان‌ها و دنیاهای تازه‌ام.</p>
-   </div>
-  </div>
-  <div class="stats">
-   <div><strong id="bookCount">3</strong>کتاب‌ها</div>
-   <div><strong>0</strong>دنبال‌کننده</div>
-   <div><strong>0</strong>دنبال‌شونده</div>
-  </div>
-  <button class="btn light" onclick="toggleEdit()">ویرایش پروفایل</button>
-  <button class="btn olive" onclick="showPage('search')">جستجوی کتاب</button>
-  <div id="editBox" class="hidden" style="margin-top:15px">
-   <input id="editName" placeholder="نام">
-   <input id="editUsername" placeholder="نام کاربری">
-   <textarea id="editBio" placeholder="بیوگرافی"></textarea>
-   <input id="editAvatar" type="file" accept="image/*">
-   <button class="btn" onclick="saveProfile()">ذخیره تغییرات</button>
-  </div>
- </div>
- <div class="pills">
-  <button class="pill active" onclick="profileTab('mybooks',this)">معرفی کتاب‌ها</button>
-  <button class="pill" onclick="profileTab('myposts',this)">پست‌های من</button>
-  <button class="pill" onclick="profileTab('favorites',this)">علاقه‌مندی‌ها</button>
-  <button class="pill" onclick="profileTab('bought',this)">خریدها</button>
-  <button class="pill" onclick="profileTab('sold',this)">فروخته‌شده</button>
- </div>
- <div id="profileContent"></div>
-</section>
+  <section id="profile" class="page">
+    <h2>پروفایل من</h2>
+    <div class="post">
+      <h3 id="profileName">کتاب‌دوست بوکا</h3>
+      <p class="muted">به دنیای کتاب‌ها خوش اومدی!</p>
+      <button class="small-btn" onclick="editProfile()">ویرایش نام</button>
+    </div>
+    <h3>کتاب‌های مورد علاقه</h3>
+    <p class="muted">کتاب‌هایی که دوست داری اینجا نمایش داده می‌شن.</p>
+  </section>
 
+  <section id="bookDetail" class="page">
+    <button class="back-btn" onclick="showPage('home')">← بازگشت به کتاب‌ها</button>
+    <div class="detail-card">
+      <div class="detail-top">
+        <img id="detailImage" src="" alt="جلد کتاب">
+        <div class="detail-info">
+          <h2 id="detailTitle"></h2>
+          <p id="detailAuthor" class="muted"></p>
+          <div class="price" id="detailPrice"></div>
+          <p id="detailCondition"></p>
+          <button class="primary-btn" onclick="document.getElementById('chatSection').scrollIntoView({behavior:'smooth'})">چت با فروشنده</button>
+        </div>
+      </div>
+
+      <div class="detail-list">
+        <div class="detail-item"><small>انتشارات</small><strong id="detailPublisher"></strong></div>
+        <div class="detail-item"><small>تعداد صفحات</small><strong id="detailPages"></strong></div>
+        <div class="detail-item"><small>موضوع کتاب</small><strong id="detailGenre"></strong></div>
+        <div class="detail-item"><small>وضعیت ظاهری</small><strong id="detailState"></strong></div>
+        <div class="detail-item"><small>قیمت</small><strong id="detailPrice2"></strong></div>
+        <div class="detail-item"><small>فروشنده</small><strong id="detailSeller"></strong></div>
+      </div>
+
+      <h3>توضیحات کتاب</h3>
+      <div class="description" id="detailDescription"></div>
+
+      <h3 style="margin-top:22px">ایرادها و خرابی‌های کتاب</h3>
+      <div class="description" id="detailDamage"></div>
+
+      <div class="seller">
+        <div>
+          <strong id="sellerName"></strong>
+          <div class="muted">فروشنده‌ی این کتاب</div>
+        </div>
+        <button class="primary-btn" onclick="document.getElementById('chatSection').scrollIntoView({behavior:'smooth'})">گفت‌وگو با فروشنده</button>
+      </div>
+
+      <div class="chat-box" id="chatSection">
+        <div class="chat-head">چت با فروشنده 💬</div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message">سلام! اگر درباره‌ی این کتاب سؤالی داری، پیام بده.</div>
+        </div>
+        <div class="chat-send">
+          <input id="chatInput" placeholder="پیامت رو بنویس..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button class="primary-btn" onclick="sendMessage()">ارسال</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="bottom-nav">
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>خانه</button>
- <button onclick="showPage('search',this)"><span>⌕</span>جستجو</button>
- <button onclick="showPage('explore',this)"><span>✧</span>اکسپلور</button>
- <button onclick="showPage('groups',this)"><span>♧</span>گروه‌ها</button>
- <button onclick="showPage('profile',this)"><span>♙</span>پروفایل</button>
-</nav>
+<footer>BOOKA | دنیای کتاب‌ها، دوباره و دوباره 📚</footer>
 
 <script>
-const demoBooks=[
- {id:1,title:"بلادونا",author:"آدالین گریس",price:"۲۵۰٬۰۰۰ تومان",image:"https://placehold.co/300x420/E9D9CF/76515A?text=Belladonna"},
- {id:2,title:"کاراول",author:"استفانی گاربر",price:"۱۸۰٬۰۰۰ تومان",image:"https://placehold.co/300x420/E4E5D8/68704F?text=Caraval"},
- {id:3,title:"تاج نفرین‌شده",author:"نویسنده کتاب",price:"۲۰۰٬۰۰۰ تومان",image:"https://placehold.co/300x420/E7D7C8/765B49?text=Cursed+Crown"}
-];
-let posts=JSON.parse(localStorage.getItem("bookaPosts")||"[]");
-let groups=JSON.parse(localStorage.getItem("bookaGroups")||"[]");
-let favorites=JSON.parse(localStorage.getItem("bookaFavorites")||"[]");
-let profile=JSON.parse(localStorage.getItem("bookaProfile")||"{}");
-let currentFilter="all";
-let currentTab="mybooks";
-
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- else{
-  const index={home:0,search:1,explore:2,groups:3,profile:4}[id];
-  document.querySelectorAll(".bottom-nav button")[index].classList.add("active");
+const books = [
+ {
+  id:1,
+  title:"کتابخانه نیمه‌شب",
+  author:"مت هیگ",
+  publisher:"نشر کوله‌پشتی",
+  pages:"۳۶۸ صفحه",
+  genre:"فانتزی، فلسفی",
+  price:"۲۲۰٬۰۰۰ تومان",
+  condition:"دست‌دوم، تمیز",
+  state:"خوب",
+  seller:"مریم",
+  damage:"گوشه‌ی جلد کمی ساییدگی دارد. صفحات سالم هستند.",
+  description:"کتابی درباره‌ی انتخاب‌ها، فرصت‌های زندگی و مسیرهایی که ممکن بود تجربه کنیم. نسخه‌ی دست‌دوم با صفحات سالم و جلد نسبتاً تمیز.",
+  image:"https://placehold.co/400x560/914557/ffffff?text=Midnight+Library"
+ },
+ {
+  id:2,
+  title:"ملت عشق",
+  author:"الیف شافاک",
+  publisher:"نشر ققنوس",
+  pages:"۵۱۱ صفحه",
+  genre:"رمان، عاشقانه",
+  price:"۱۸۰٬۰۰۰ تومان",
+  condition:"دست‌دوم، بسیار تمیز",
+  state:"خیلی خوب",
+  seller:"سارا",
+  damage:"خرابی خاصی ندارد؛ فقط کمی رد استفاده روی جلد دیده می‌شود.",
+  description:"رمانی درباره‌ی عشق، دوستی و نگاه متفاوت به زندگی. کتاب از نظر صفحات و صحافی در وضعیت خوبی قرار دارد.",
+  image:"https://placehold.co/400x560/777D50/ffffff?text=The+Forty+Rules"
+ },
+ {
+  id:3,
+  title:"شازده کوچولو",
+  author:"آنتوان دو سنت اگزوپری",
+  publisher:"نشر نگاه",
+  pages:"۱۲۰ صفحه",
+  genre:"داستان، ادبیات",
+  price:"۹۰٬۰۰۰ تومان",
+  condition:"دست‌دوم",
+  state:"متوسط",
+  seller:"آراد",
+  damage:"چند خط کوچک روی جلد وجود دارد؛ داخل کتاب سالم است.",
+  description:"داستانی دوست‌داشتنی درباره‌ی دوستی، مهربانی و دیدن جهان از زاویه‌ای متفاوت.",
+  image:"https://placehold.co/400x560/B88761/ffffff?text=Little+Prince"
  }
- window.scrollTo(0,0);
+];
+
+function bookCard(book){
+ return `
+ <article class="book-card" onclick="openBook(${book.id})">
+  <img src="${book.image}" alt="${book.title}">
+  <h3>${book.title}</h3>
+  <div class="muted">${book.author}</div>
+  <p class="price">${book.price}</p>
+  <button class="small-btn">مشاهده کتاب</button>
+ </article>`;
 }
 
-function bookCard(b){
- return `<div class="book">
- <img src="${b.image}" alt="جلد کتاب">
- <div class="book-info"><strong>${escapeHTML(b.title)}</strong>
- <p>${escapeHTML(b.author)}</p><p>${escapeHTML(b.price)}</p></div></div>`;
-}
 function renderBooks(){
- document.getElementById("homeBooks").innerHTML=demoBooks.map(bookCard).join("");
+ document.getElementById('homeBooks').innerHTML=books.map(bookCard).join('');
  searchBooks();
 }
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(button){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function searchBooks(){
- const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
- const found=demoBooks.filter(b=>(b.title+" "+b.author).toLowerCase().includes(q));
- document.getElementById("searchBooks").innerHTML=found.map(bookCard).join("");
- document.getElementById("noSearch").classList.toggle("hidden",found.length>0);
+ const q=(document.getElementById('searchInput')?.value||'').trim().toLowerCase();
+ const found=books.filter(b=>(b.title+' '+b.author+' '+b.genre).toLowerCase().includes(q));
+ document.getElementById('searchResults').innerHTML=found.length
+  ? found.map(bookCard).join('')
+  : '<p class="muted">کتابی با این مشخصات پیدا نشد.</p>';
 }
 
-function addPost(){
- const text=document.getElementById("postText").value.trim();
- const type=document.getElementById("postType").value;
- const file=document.getElementById("postImage").files[0];
- const video=document.getElementById("postVideo").value.trim();
- if(!text&&!file&&!video){alert("لطفاً متن یا تصویر یا لینک ویدئو اضافه کن.");return;}
- const save=(image="")=>{
-  posts.unshift({id:Date.now(),text,type,image,video,likes:[],saved:false});
-  localStorage.setItem("bookaPosts",JSON.stringify(posts));
-  document.getElementById("postText").value="";
-  document.getElementById("postImage").value="";
-  document.getElementById("postVideo").value="";
-  renderPosts();renderProfile();
-  alert("پست در همین مرورگر ذخیره شد.");
- };
- if(file){
-  if(file.size>1500000){alert("حجم تصویر بهتر است کمتر از ۱.۵ مگابایت باشد.");return;}
-  const reader=new FileReader();
-  reader.onload=()=>save(reader.result);
-  reader.readAsDataURL(file);
- }else save("");
-}
-function filterPosts(type,btn){
- currentFilter=type;
- document.querySelectorAll("#explore .pill").forEach(p=>p.classList.remove("active"));
- btn.classList.add("active");renderPosts();
-}
-function renderPosts(){
- const list=posts.filter(p=>currentFilter==="all"||p.type===currentFilter);
- document.getElementById("posts").innerHTML=list.length?list.map(p=>`
- <article class="post">
- <div class="post-user">${escapeHTML(profile.name||"کتاب‌خوان بوکا")}</div>
- <div class="post-kind">${p.type==="intro"?"معرفی کتاب":p.type==="video"?"ویدئو":"پست تصویری"}</div>
- <p>${escapeHTML(p.text||"")}</p>
- ${p.image?`<img src="${p.image}" alt="تصویر پست">`:""}
- ${p.video?`<p><a href="${safeURL(p.video)}" target="_blank" rel="noopener">مشاهده ویدئو</a></p>`:""}
- <div class="post-actions">
- <button class="${p.likes.includes('me')?'selected':''}" onclick="likePost(${p.id})">♡ ${p.likes.length} پسند</button>
- <button onclick="savePost(${p.id})">${p.saved?"★ ذخیره‌شده":"☆ ذخیره"}</button>
- <button onclick="alert('بخش دیدگاه‌ها در نسخه بعدی تکمیل می‌شود.')">◯ نظر</button>
- </div>
- </article>`).join(""):'<div class="empty">هنوز پستی منتشر نشده. اولین پست بوکا رو تو منتشر کن! 📚</div>';
-}
-function likePost(id){
- const p=posts.find(x=>x.id===id);if(!p)return;
- p.likes=p.likes.includes("me")?p.likes.filter(x=>x!=="me"):[...p.likes,"me"];
- savePosts();renderPosts();renderProfile();
-}
-function savePost(id){
- const p=posts.find(x=>x.id===id);if(!p)return;
- p.saved=!p.saved;savePosts();renderPosts();renderProfile();
-}
-function savePosts(){localStorage.setItem("bookaPosts",JSON.stringify(posts));}
-
-function addGroup(){
- const name=document.getElementById("groupName").value.trim();
- const desc=document.getElementById("groupDesc").value.trim();
- if(!name){alert("نام گروه را وارد کن.");return;}
- groups.unshift({id:Date.now(),name,desc});
- localStorage.setItem("bookaGroups",JSON.stringify(groups));
- document.getElementById("groupName").value="";
- document.getElementById("groupDesc").value="";
- renderGroups();
-}
-function renderGroups(){
- document.getElementById("groupsList").innerHTML=groups.length?groups.map(g=>`
- <div class="card group-item"><div><strong>${escapeHTML(g.name)}</strong><p class="muted">${escapeHTML(g.desc)}</p></div>
- <button class="btn light" onclick="alert('عضویت واقعی در گروه در نسخه بعدی اضافه می‌شود.')">مشاهده</button></div>`).join(""):'<div class="empty">هنوز گروهی ساخته نشده است.</div>';
+function openBook(id){
+ const b=books.find(book=>book.id===id);
+ if(!b)return;
+ document.getElementById('detailImage').src=b.image;
+ document.getElementById('detailTitle').textContent=b.title;
+ document.getElementById('detailAuthor').textContent='نویسنده: '+b.author;
+ document.getElementById('detailPrice').textContent=b.price;
+ document.getElementById('detailPrice2').textContent=b.price;
+ document.getElementById('detailCondition').textContent='وضعیت کلی: '+b.condition;
+ document.getElementById('detailPublisher').textContent=b.publisher;
+ document.getElementById('detailPages').textContent=b.pages;
+ document.getElementById('detailGenre').textContent=b.genre;
+ document.getElementById('detailState').textContent=b.state;
+ document.getElementById('detailSeller').textContent=b.seller;
+ document.getElementById('detailDescription').textContent=b.description;
+ document.getElementById('detailDamage').textContent=b.damage;
+ document.getElementById('sellerName').textContent='فروشنده: '+b.seller;
+ document.getElementById('chatMessages').innerHTML='<div class="message">سلام! اگر درباره‌ی این کتاب سؤالی داری، پیام بده.</div>';
+ showPage('bookDetail');
 }
 
-function toggleEdit(){
- document.getElementById("editBox").classList.toggle("hidden");
- document.getElementById("editName").value=profile.name||"";
- document.getElementById("editUsername").value=profile.username||"booka_reader";
- document.getElementById("editBio").value=profile.bio||"عاشق داستان‌ها و دنیاهای تازه‌ام.";
+function sendMessage(){
+ const input=document.getElementById('chatInput');
+ const value=input.value.trim();
+ if(!value)return;
+ const messages=document.getElementById('chatMessages');
+ const msg=document.createElement('div');
+ msg.className='message mine';
+ msg.textContent=value;
+ messages.appendChild(msg);
+ input.value='';
+ messages.scrollTop=messages.scrollHeight;
+ const key='booka-chat-'+document.getElementById('detailTitle').textContent;
+ const old=JSON.parse(localStorage.getItem(key)||'[]');
+ old.push(value);
+ localStorage.setItem(key,JSON.stringify(old));
 }
-function saveProfile(){
- profile.name=document.getElementById("editName").value.trim()||"کتاب‌خوان بوکا";
- profile.username=document.getElementById("editUsername").value.trim()||"booka_reader";
- profile.bio=document.getElementById("editBio").value.trim();
- const file=document.getElementById("editAvatar").files[0];
- const finish=()=>{
-  localStorage.setItem("bookaProfile",JSON.stringify(profile));
-  renderProfile();document.getElementById("editBox").classList.add("hidden");
- };
- if(file){
-  if(file.size>1000000){alert("حجم عکس باید کمتر از یک مگابایت باشد.");return;}
-  const reader=new FileReader();
-  reader.onload=()=>{profile.avatar=reader.result;finish();};
-  reader.readAsDataURL(file);
- }else finish();
-}
-function renderProfile(){
- document.getElementById("profileName").textContent=profile.name||"کتاب‌خوان بوکا";
- document.getElementById("profileUsername").textContent="@"+(profile.username||"booka_reader");
- document.getElementById("profileBio").textContent=profile.bio||"عاشق داستان‌ها و دنیاهای تازه‌ام.";
- document.getElementById("avatar").innerHTML=profile.avatar?`<img src="${profile.avatar}" alt="عکس پروفایل">`:"📚";
- document.getElementById("bookCount").textContent=demoBooks.length;
- renderProfileTab();
-}
-function profileTab(tab,btn){
- currentTab=tab;
- document.querySelectorAll("#profile .pill").forEach(p=>p.classList.remove("active"));
- btn.classList.add("active");renderProfileTab();
-}
-function renderProfileTab(){
- const box=document.getElementById("profileContent");
- if(currentTab==="mybooks"){
-  box.innerHTML='<div class="grid">'+demoBooks.map(bookCard).join("")+'</div>';
- }else if(currentTab==="myposts"){
-  const mine=posts;
-  box.innerHTML=mine.length?mine.map(p=>`<div class="card"><strong>${p.type==="intro"?"معرفی کتاب":p.type==="video"?"ویدئو":"پست تصویری"}</strong><p>${escapeHTML(p.text||"")}</p></div>`).join(""):'<div class="empty">هنوز پستی منتشر نکردی.</div>';
- }else if(currentTab==="favorites"){
-  const saved=posts.filter(p=>p.saved);
-  box.innerHTML=saved.length?saved.map(p=>`<div class="card">${escapeHTML(p.text||"پست ذخیره‌شده")}</div>`).join(""):'<div class="empty">هنوز پستی ذخیره نکردی.</div>';
- }else{
-  box.innerHTML='<div class="empty">این بخش با راه‌اندازی سیستم خریدوفروش واقعی فعال می‌شود.</div>';
+
+function editProfile(){
+ const current=document.getElementById('profileName').textContent;
+ const name=prompt('نام نمایشی جدیدت رو بنویس:',current);
+ if(name && name.trim()){
+  document.getElementById('profileName').textContent=name.trim();
+  localStorage.setItem('booka-profile-name',name.trim());
  }
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function safeURL(value){
- try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"#";}
- catch{return "#";}
-}
-renderBooks();renderPosts();renderGroups();renderProfile();
+const savedName=localStorage.getItem('booka-profile-name');
+if(savedName)document.getElementById('profileName').textContent=savedName;
+
+renderBooks();
 </script>
 </body>
 </html>
-
-
